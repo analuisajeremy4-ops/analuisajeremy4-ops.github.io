@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora de Subredes IP</title>
+<script src="script.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#1e1e2f,#141421);
+    color:white;
+}
+header{
+    background:#111827;
+    padding:15px;
+    text-align:center;
+    border-bottom:3px solid #4f46e5;
+}
+
+header h1{
+    margin:5px;
+    color:#818cf8;
+}
+
+header p{
+    font-size:14px;
+    color:#c7d2fe;
+}
+.main{
+    display:flex;
+    min-height:90vh;
+}
+.sidebar{
+    width:250px;
+    background:#0f172a;
+    padding:20px;
+    border-right:2px solid #4f46e5;
+}
+
+.sidebar h3{
+    text-align:center;
+    color:#a5b4fc;
+}
+
+.sidebar button{
+    width:100%;
+    margin-top:10px;
+    padding:10px;
+    background:#1e293b;
+    border:none;
+    color:white;
+    cursor:pointer;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.sidebar button:hover{
+    background:#4f46e5;
+}
+.content{
+    flex:1;
+    padding:30px;
+}
+.card{
+    background:#1f2937;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+.card h3{
+    margin-top:0;
+    color:#818cf8;
+}
+input{
+    padding:8px;
+    width:60px;
+    text-align:center;
+    border-radius:5px;
+    border:none;
+    margin:5px;
+}
+
+#txtsub{
+    width:100px;
+}
+.acciones{
+    display:flex;
+    gap:15px;
+    margin-top:15px;
+}
+
+.acciones button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    background:#4f46e5;
+    color:white;
+    cursor:pointer;
+}
+
+.acciones button:hover{
+    background:#6366f1;
+}
+
+.grid-resultados{
+    display:grid;
+    grid-template-columns: repeat(5,1fr);
+    gap:15px;
+}
+
+.result-box{
+    background:#111827;
+    padding:10px;
+    border-radius:8px;
+}
+
+.result-box h4{
+    text-align:center;
+    color:#a5b4fc;
+}
+
+.result-box select{
+    width:100%;
+    height:150px;
+    background:#1e293b;
+    color:white;
+    border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CALCULADORA DE SUBREDES IP</h1>
+    <p>Unidad Educativa Hispano América</p>
+    <p>Nombre: Alexander Días</p>
+</header>
+
+<div class="main">
+    <div class="sidebar">
+        <h3>Seleccionar Clase</h3>
+
+        <button id="cmdclaseA" onclick="cmdclaseA_Click()">Clase A</button>
+        <button id="cmdclaseB" onclick="cmdclaseB_Click()">Clase B</button>
+        <button id="cmdclaseC" onclick="cmdclaseC_Click()">Clase C</button>
+
+        <br><br>
+        <strong>Rango:</strong><br>
+        Desde: <span id="lbldesde"></span><br>
+        Hasta: <span id="lblhasta"></span>
+    </div>
+    <div class="content">
+
+        <div class="card">
+            <h3>Ingresar Dirección IP</h3>
+
+            <input type="number" id="txtoct1"> .
+            <input type="number" id="txtoct2"> .
+            <input type="number" id="txtoct3"> .
+            <input type="number" id="txtoct4">
+
+            <button id="cmdverificar" onclick="verificarIP()">Verificar</button>
+
+            <br><br>
+            Número de Subredes:
+            <input type="number" id="txtsub">
+        </div>
+
+        <div class="card">
+            <h3>Acciones</h3>
+            <div class="acciones">
+                <button id="cmdgenerar" onclick="cmdgenerar_Click()">Generar</button>
+                <button id="cmdborrar" onclick="borrar()">Borrar</button>
+                <button id="cmdsalir" onclick="window.close()">Salir</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Resultados</h3>
+            <div class="grid-resultados">
+
+                <div class="result-box">
+                    <h4>Número</h4>
+                    <select id="listIP" multiple></select>
+                </div>
+
+                <div class="result-box">
+                    <h4>Subred</h4>
+                    <select id="listdireccionip" multiple></select>
+                </div>
+
+                <div class="result-box">
+                    <h4>Primera IP</h4>
+                    <select id="listMS" multiple></select>
+                </div>
+
+                <div class="result-box">
+                    <h4>Última IP</h4>
+                    <select id="listPE" multiple></select>
+                </div>
+
+                <div class="result-box">
+                    <h4>Broadcast</h4>
+                    <select id="listbro" multiple></select>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
